@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="login-box card">
+  <h2>Welcome back</h2>
+  <p class="muted">Teachers and students log in here.</p>
+  <form method="post">
+    <label>Username</label>
+    <input type="text" name="username" placeholder="teacher or S001" required autofocus>
+    <label>Password</label>
+    <input type="password" name="password" required>
+    <button class="btn btn-primary full">Login</button>
+  </form>
+</div>
+{% endblock %}

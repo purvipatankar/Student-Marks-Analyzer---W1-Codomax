@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Add' if mode == 'add' else 'Edit' }} Student{% endblock %}
+{% block content %}
+<div class="card form-card">
+  <h2>{{ 'Add student' if mode == 'add' else 'Edit student' }}</h2>
+  <form method="post">
+    <label>Student ID</label>
+    <input type="text" name="student_id" value="{{ student.get('student_id', '') }}"
+           placeholder="e.g. S101" {{ 'readonly' if mode == 'edit' else 'required' }}>
+
+    <label>Name</label>
+    <input type="text" name="name" value="{{ student.get('name', '') }}" required>
+
+    <label>Gender</label>
+    <select name="gender">
+      <option value="female" {{ 'selected' if student.get('gender') == 'female' }}>Female</option>
+      <option value="male" {{ 'selected' if student.get('gender') == 'male' }}>Male</option>
+    </select>
+
+    <div class="row">
+      <div><label>Math</label>
+        <input type="number" name="math" min="0" max="100" value="{{ student.get('math', '') }}" required></div>
+      <div><label>Reading</label>
+        <input type="number" name="reading" min="0" max="100" value="{{ student.get('reading', '') }}" required></div>
+      <div><label>Writing</label>
+        <input type="number" name="writing" min="0" max="100" value="{{ student.get('writing', '') }}" required></div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn-primary">Save</button>
+      <a href="{{ url_for('teacher_dashboard') }}" class="btn">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

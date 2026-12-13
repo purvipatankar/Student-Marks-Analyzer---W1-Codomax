@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}My Marks{% endblock %}
+
+{% block head %}
+  <!-- refresh every 30 seconds so teacher updates appear automatically -->
+  <meta http-equiv="refresh" content="30">
+{% endblock %}
+
+{% block content %}
+{% if student %}
+  <h2>Hello, {{ student['name'] }} 👋</h2>
+  <p class="muted">Student ID: {{ student['student_id'] }} · This page refreshes automatically.</p>
+
+  <div class="stats">
+    <div class="card stat">
+      <span>Total</span>
+      <strong>{{ result.total }} / 300</strong>
+    </div>
+    <div class="card stat">
+      <span>Average</span>
+      <strong>{{ result.average }}</strong>
+    </div>
+    <div class="card stat">
+      <span>Grade</span>
+      <strong>{{ result.grade }}</strong>
+    </div>
+    <div class="card stat">
+      <span>Result</span>
+      <strong class="{{ 'green' if result.result == 'Pass' else 'red' }}">{{ result.result }}</strong>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Your marks vs class average</h3>
+
+    {% for subject in ['math', 'reading', 'writing'] %}
+      <div class="bar-row">
+        <div class="bar-label">
+          {{ subject|capitalize }}
+          <span>{{ student[subject] }} (class avg {{ class_avg[subject] }})</span>
+        </div>
+        <div class="bar">
+          <div class="bar-fill" style="width: {{ student[subject] }}%"></div>
+          <div class="bar-marker" style="left: {{ class_avg[subject] }}%"></div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+{% else %}
+  <div class="card"><p>No marks available.</p></div>
+{% endif %}
+{% endblock %}
