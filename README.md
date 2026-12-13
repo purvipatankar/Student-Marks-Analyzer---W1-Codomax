@@ -31,14 +31,16 @@
 
 ## 🖼️ Screenshots
 
-### Login page
-_Add screenshot here_
+### Login page<img width="1600" height="726" alt="image" src="https://github.com/user-attachments/assets/111c55e8-1cca-4b87-8954-c592742f8f9a" />
+
 
 ### Teacher dashboard
-_Add screenshot here_
+<img width="1600" height="738" alt="image" src="https://github.com/user-attachments/assets/7f6e0e56-2d99-4384-87c5-a2e03811b60c" />
+
 
 ### Student view
-_Add screenshot here_
+<img width="1600" height="729" alt="image" src="https://github.com/user-attachments/assets/43e5837b-5812-4930-9517-17477100d331" />
+
 
 ---
 
